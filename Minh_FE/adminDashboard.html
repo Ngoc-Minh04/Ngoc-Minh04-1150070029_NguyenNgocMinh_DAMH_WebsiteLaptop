@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản trị - Shop Bán Hàng</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Naive UI -->
+  <link rel="stylesheet" href="https://unpkg.com/naive-ui@2.38.1/dist/index.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/naive-ui@2.38.1/dist/index.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --aurora: #667eea;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      min-height: 100vh;
+    }
+    .sidebar-gradient {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .content-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nav-item {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .nav-item:hover {
+      background: rgba(102, 126, 234, 0.15);
+      transform: translateX(4px);
+    }
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.25) 0%, rgba(118, 75, 162, 0.25) 100%);
+      border-left: 3px solid var(--aurora);
+    }
+    .stat-card {
+      position: relative;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .stat-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+      border-color: rgba(102, 126, 234, 0.4);
+    }
+    .chart-container {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .table-modern {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+    }
+    .table-modern thead {
+      background: rgba(102, 126, 234, 0.1);
+    }
+    .table-modern tbody tr {
+      transition: all 0.2s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .table-modern tbody tr:hover {
+      background: rgba(102, 126, 234, 0.1);
+    }
+    .btn-modern {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+    }
+    .btn-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+    }
+    .modal-content-glass {
+      background: rgba(30, 41, 59, 0.95);
+      backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .input-modern {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .input-modern:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--aurora);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+    .input-modern::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .select-modern {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+    .select-modern:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--aurora);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+    .badge-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    .badge-active {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #34d399;
+    }
+    .badge-inactive {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #f87171;
+    }
+    .badge-pending {
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      color: #60a5fa;
+    }
+    .content-section {
+      display: none;
+    }
+    .content-section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body class="text-white">
+  <div class="flex h-screen overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-64 sidebar-gradient border-r border-white/10 flex flex-col">
+      <div class="p-6 border-b border-white/10">
+        <h1 class="text-[1.6rem] font-bold text-white flex items-center gap-3">
+          <i class="bi bi-shield-check text-[1.8rem] text-[var(--aurora)]"></i>
+          <span>Admin Panel</span>
+        </h1>
+      </div>
+      <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+        <a href="#" class="nav-item active flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white" data-section="thongke">
+          <i class="bi bi-bar-chart text-[1.2rem]"></i>
+          <span>Thống kê</span>
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white" data-section="taikhoan">
+          <i class="bi bi-people text-[1.2rem]"></i>
+          <span>Tài khoản</span>
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white" data-section="danhmuc">
+          <i class="bi bi-folder text-[1.2rem]"></i>
+          <span>Danh mục</span>
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white" data-section="sanpham">
+          <i class="bi bi-box-seam text-[1.2rem]"></i>
+          <span>Sản phẩm</span>
+        </a>
+        <a href="#" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white" data-section="donhang">
+          <i class="bi bi-receipt text-[1.2rem]"></i>
+          <span>Đơn hàng</span>
+        </a>
+        <div class="pt-4 mt-4 border-t border-white/10">
+          <a href="index.html" class="nav-item flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white">
+            <i class="bi bi-house text-[1.2rem]"></i>
+            <span>Về trang chủ</span>
+          </a>
+          <button id="logoutBtn" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-[1rem] text-white/90 hover:text-white text-left">
+            <i class="bi bi-box-arrow-right text-[1.2rem]"></i>
+            <span>Đăng xuất</span>
+          </button>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto">
+      <div class="p-8">
+        <!-- Thống kê Section -->
+        <div id="thongke-section" class="content-section active">
+          <div class="mb-6">
+            <h2 class="text-[1.8rem] font-bold text-white mb-6">Thống kê tổng quan</h2>
+            <div class="flex gap-3 mb-6">
+              <button class="btn-period active px-6 py-2 rounded-xl text-[1rem] font-medium transition-all bg-gradient-to-r from-[var(--aurora)] to-purple-500 text-white" data-period="thang">Tháng</button>
+              <button class="btn-period px-6 py-2 rounded-xl text-[1rem] font-medium transition-all glass-card text-white/70 hover:text-white hover:bg-white/10" data-period="quy">Quý</button>
+              <button class="btn-period px-6 py-2 rounded-xl text-[1rem] font-medium transition-all glass-card text-white/70 hover:text-white hover:bg-white/10" data-period="nam">Năm</button>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="grid grid-cols-2 gap-6">
+            <div class="chart-container rounded-2xl p-6">
+              <h3 class="text-[1.4rem] font-semibold text-white mb-4">Sản phẩm đặt nhiều</h3>
+              <canvas id="chartSanPhamDatNhieu"></canvas>
+            </div>
+            <div class="chart-container rounded-2xl p-6">
+              <h3 class="text-[1.4rem] font-semibold text-white mb-4">Tài khoản mua nhiều</h3>
+              <canvas id="chartTaiKhoanMuaNhieu"></canvas>
+            </div>
+            <div class="chart-container rounded-2xl p-6">
+              <h3 class="text-[1.4rem] font-semibold text-white mb-4">Doanh thu</h3>
+              <canvas id="chartDoanhThu"></canvas>
+            </div>
+            <div class="chart-container rounded-2xl p-6">
+              <h3 class="text-[1.4rem] font-semibold text-white mb-4">Sản phẩm đánh giá cao</h3>
+              <canvas id="chartSanPhamDanhGiaCao"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tài khoản Section -->
+        <div id="taikhoan-section" class="content-section">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-[1.8rem] font-bold text-white">Quản lý tài khoản</h2>
+            <button id="btnAddTaiKhoan" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white flex items-center gap-2">
+              <i class="bi bi-plus-circle text-[1.2rem]"></i>
+              <span>Thêm tài khoản</span>
+            </button>
+          </div>
+          <div class="glass-card rounded-2xl p-4 mb-6">
+            <input type="text" id="searchTaiKhoan" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" placeholder="Tìm kiếm tài khoản...">
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="overflow-x-auto">
+              <table class="table-modern w-full rounded-xl overflow-hidden">
+                <thead>
+                  <tr>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">ID</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Họ tên</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Email</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">SĐT</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Địa chỉ</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Trạng thái</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="taikhoan-table-body">
+                  <!-- Data will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-between items-center mt-6">
+              <select id="pageSizeTaiKhoan" class="select-modern px-4 py-2 rounded-xl text-[1rem] outline-none">
+                <option value="10">10 / trang</option>
+                <option value="20">20 / trang</option>
+                <option value="50">50 / trang</option>
+              </select>
+              <div id="taikhoan-pagination" class="flex gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Danh mục Section -->
+        <div id="danhmuc-section" class="content-section">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-[1.8rem] font-bold text-white">Quản lý danh mục</h2>
+            <button id="btnAddDanhMuc" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white flex items-center gap-2">
+              <i class="bi bi-plus-circle text-[1.2rem]"></i>
+              <span>Thêm danh mục</span>
+            </button>
+          </div>
+          <div class="glass-card rounded-2xl p-4 mb-6">
+            <input type="text" id="searchDanhMuc" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" placeholder="Tìm kiếm danh mục...">
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="overflow-x-auto">
+              <table class="table-modern w-full rounded-xl overflow-hidden">
+                <thead>
+                  <tr>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">ID</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Tên danh mục</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Số lượng SP</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Số lượng TK</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="danhmuc-table-body">
+                  <!-- Data will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-between items-center mt-6">
+              <select id="pageSizeDanhMuc" class="select-modern px-4 py-2 rounded-xl text-[1rem] outline-none">
+                <option value="10">10 / trang</option>
+                <option value="20">20 / trang</option>
+                <option value="50">50 / trang</option>
+              </select>
+              <div id="danhmuc-pagination" class="flex gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sản phẩm Section -->
+        <div id="sanpham-section" class="content-section">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-[1.8rem] font-bold text-white">Quản lý sản phẩm</h2>
+            <button id="btnAddSanPham" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white flex items-center gap-2">
+              <i class="bi bi-plus-circle text-[1.2rem]"></i>
+              <span>Thêm sản phẩm</span>
+            </button>
+          </div>
+          <div class="glass-card rounded-2xl p-4 mb-6">
+            <div class="grid grid-cols-3 gap-4">
+              <input type="text" id="searchSanPham" class="input-modern px-4 py-3 rounded-xl text-[1rem] outline-none" placeholder="Tìm kiếm sản phẩm...">
+              <select id="filterDanhMucSanPham" class="select-modern px-4 py-3 rounded-xl text-[1rem] outline-none">
+                <option value="">Tất cả danh mục</option>
+              </select>
+              <select id="filterTrangThaiSanPham" class="select-modern px-4 py-3 rounded-xl text-[1rem] outline-none">
+                <option value="">Tất cả trạng thái</option>
+                <option value="true">Đang bán</option>
+                <option value="false">Ngừng bán</option>
+              </select>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="overflow-x-auto">
+              <table class="table-modern w-full rounded-xl overflow-hidden">
+                <thead>
+                  <tr>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">ID</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Tên sản phẩm</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Danh mục</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Giá</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Số lượng</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Trạng thái</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="sanpham-table-body">
+                  <!-- Data will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-between items-center mt-6">
+              <select id="pageSizeSanPham" class="select-modern px-4 py-2 rounded-xl text-[1rem] outline-none">
+                <option value="10">10 / trang</option>
+                <option value="20">20 / trang</option>
+                <option value="50">50 / trang</option>
+              </select>
+              <div id="sanpham-pagination" class="flex gap-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Đơn hàng Section -->
+        <div id="donhang-section" class="content-section">
+          <h2 class="text-[1.8rem] font-bold text-white mb-6">Quản lý đơn hàng</h2>
+          <div class="glass-card rounded-2xl p-4 mb-6">
+            <div class="grid grid-cols-2 gap-4">
+              <input type="text" id="searchDonHang" class="input-modern px-4 py-3 rounded-xl text-[1rem] outline-none" placeholder="Tìm kiếm đơn hàng...">
+              <select id="filterTrangThaiDonHang" class="select-modern px-4 py-3 rounded-xl text-[1rem] outline-none">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Chờ xử lý">Chờ xử lý</option>
+                <option value="Đang giao">Đang giao</option>
+                <option value="Đã giao">Đã giao</option>
+                <option value="Đã hủy">Đã hủy</option>
+              </select>
+            </div>
+          </div>
+          <div class="glass-card rounded-2xl p-6">
+            <div class="overflow-x-auto">
+              <table class="table-modern w-full rounded-xl overflow-hidden">
+                <thead>
+                  <tr>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">ID</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Ngày đặt</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Khách hàng</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Tổng tiền</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Trạng thái</th>
+                    <th class="px-4 py-4 text-left text-[1rem] font-semibold text-white/90">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="donhang-table-body">
+                  <!-- Data will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-between items-center mt-6">
+              <select id="pageSizeDonHang" class="select-modern px-4 py-2 rounded-xl text-[1rem] outline-none">
+                <option value="10">10 / trang</option>
+                <option value="20">20 / trang</option>
+                <option value="50">50 / trang</option>
+              </select>
+              <div id="donhang-pagination" class="flex gap-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modals -->
+  <!-- TaiKhoan Modal -->
+  <div id="modalTaiKhoan" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center">
+    <div class="modal-content-glass rounded-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="modalTaiKhoanTitle" class="text-[1.6rem] font-bold text-white">Thêm tài khoản</h3>
+        <button id="closeModalTaiKhoan" class="text-white/70 hover:text-white text-[1.6rem]">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <form id="formTaiKhoan">
+        <input type="hidden" id="taiKhoanId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Họ tên</label>
+            <input type="text" id="taiKhoanHoTen" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" required>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Email</label>
+            <input type="email" id="taiKhoanEmail" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" required>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Mật khẩu</label>
+            <input type="password" id="taiKhoanMatKhau" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+            <p class="text-white/60 text-[1rem] mt-1">Để trống nếu không muốn đổi mật khẩu</p>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Số điện thoại</label>
+            <input type="tel" id="taiKhoanSoDienThoai" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Địa chỉ</label>
+            <textarea id="taiKhoanDiaChi" rows="2" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Trạng thái</label>
+            <select id="taiKhoanTrangThai" class="select-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+              <option value="true">Hoạt động</option>
+              <option value="false">Khóa</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" id="cancelModalTaiKhoan" class="px-6 py-3 rounded-xl text-[1rem] font-medium glass-card text-white/90 hover:text-white">Hủy</button>
+          <button type="submit" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DanhMuc Modal -->
+  <div id="modalDanhMuc" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center">
+    <div class="modal-content-glass rounded-2xl p-8 max-w-lg w-full mx-4">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="modalDanhMucTitle" class="text-[1.6rem] font-bold text-white">Thêm danh mục</h3>
+        <button id="closeModalDanhMuc" class="text-white/70 hover:text-white text-[1.6rem]">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <form id="formDanhMuc">
+        <input type="hidden" id="danhMucId">
+        <div>
+          <label class="block text-[1rem] text-white/90 mb-2">Tên danh mục</label>
+          <input type="text" id="danhMucTen" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" required>
+        </div>
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" id="cancelModalDanhMuc" class="px-6 py-3 rounded-xl text-[1rem] font-medium glass-card text-white/90 hover:text-white">Hủy</button>
+          <button type="submit" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SanPham Modal -->
+  <div id="modalSanPham" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center">
+    <div class="modal-content-glass rounded-2xl p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 id="modalSanPhamTitle" class="text-[1.6rem] font-bold text-white">Thêm sản phẩm</h3>
+        <button id="closeModalSanPham" class="text-white/70 hover:text-white text-[1.6rem]">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <form id="formSanPham">
+        <input type="hidden" id="sanPhamId">
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Tên sản phẩm</label>
+            <input type="text" id="sanPhamTen" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" required>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Danh mục</label>
+            <select id="sanPhamDanhMuc" class="select-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+              <option value="">Chọn danh mục</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-4">
+          <label class="block text-[1rem] text-white/90 mb-2">Mô tả</label>
+          <textarea id="sanPhamMoTa" rows="3" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none resize-none"></textarea>
+        </div>
+        <div class="grid grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Giá (đ)</label>
+            <input type="number" id="sanPhamGia" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" required min="0">
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Số lượng</label>
+            <input type="number" id="sanPhamSoLuong" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" required min="0">
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Thương hiệu</label>
+            <input type="text" id="sanPhamThuongHieu" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Khuyến mãi (%)</label>
+            <input type="number" id="sanPhamKhuyenMai" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" min="0" max="100">
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Trạng thái</label>
+            <select id="sanPhamTrangThai" class="select-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+              <option value="true">Đang bán</option>
+              <option value="false">Ngừng bán</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" id="cancelModalSanPham" class="px-6 py-3 rounded-xl text-[1rem] font-medium glass-card text-white/90 hover:text-white">Hủy</button>
+          <button type="submit" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DonHang View Modal -->
+  <div id="modalDonHang" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center">
+    <div class="modal-content-glass rounded-2xl p-8 max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-[1.6rem] font-bold text-white">Chi tiết đơn hàng</h3>
+        <button id="closeModalDonHang" class="text-white/70 hover:text-white text-[1.6rem]">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div id="donHangDetail" class="text-white">
+        <!-- Detail will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- DonHang Edit Modal -->
+  <div id="modalDonHangEdit" class="hidden fixed inset-0 z-50 modal-overlay flex items-center justify-center">
+    <div class="modal-content-glass rounded-2xl p-8 max-w-2xl w-full mx-4">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-[1.6rem] font-bold text-white">Cập nhật đơn hàng</h3>
+        <button id="closeModalDonHangEdit" class="text-white/70 hover:text-white text-[1.6rem]">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <form id="formDonHang">
+        <input type="hidden" id="donHangId">
+        <div class="space-y-4">
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Trạng thái</label>
+            <select id="donHangTrangThai" class="select-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+              <option value="Chờ xử lý">Chờ xử lý</option>
+              <option value="Đang giao">Đang giao</option>
+              <option value="Đã giao">Đã giao</option>
+              <option value="Đã hủy">Đã hủy</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Tên người nhận</label>
+            <input type="text" id="donHangTenNguoiNhan" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Địa chỉ giao hàng</label>
+            <textarea id="donHangDiaChi" rows="2" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none resize-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Số điện thoại</label>
+            <input type="tel" id="donHangSdt" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none">
+          </div>
+          <div>
+            <label class="block text-[1rem] text-white/90 mb-2">Tổng tiền</label>
+            <input type="number" id="donHangTongTien" class="input-modern w-full px-4 py-3 rounded-xl text-[1rem] outline-none" min="0">
+          </div>
+        </div>
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" id="cancelModalDonHangEdit" class="px-6 py-3 rounded-xl text-[1rem] font-medium glass-card text-white/90 hover:text-white">Hủy</button>
+          <button type="submit" class="btn-modern px-6 py-3 rounded-xl text-[1rem] font-semibold text-white">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="js/adminDashboard.js"></script>
+  <script type="module" src="js/api.js"></script>
+</body>
+</html>

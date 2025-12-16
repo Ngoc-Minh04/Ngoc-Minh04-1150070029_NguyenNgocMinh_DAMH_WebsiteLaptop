@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi tiết sản phẩm - Shop Bán Hàng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-shop me-2"></i>Shop Bán Hàng
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Trang chủ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="sanpham.html">Sản phẩm</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="giohang.html">Giỏ hàng</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="donhang.html">Đơn hàng</a>
+          </li>
+        </ul>
+        <form class="d-flex me-3" id="nav-search-form">
+          <input class="form-control me-2" type="search" id="navSearchInput" placeholder="Tìm kiếm sản phẩm...">
+          <button class="btn btn-outline-primary" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="dangnhap.html" id="userStatusLink">Đăng nhập</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-primary btn-sm d-none" id="logoutBtn">Đăng xuất</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="bg-light py-2">
+    <div class="container">
+      <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a href="index.html">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="sanpham.html">Sản phẩm</a></li>
+        <li class="breadcrumb-item active" id="breadcrumb-title">Chi tiết</li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container my-5">
+    <div id="detail-message"></div>
+
+    <!-- Product Search Form (for testing) -->
+    
+
+    <!-- Product Details -->
+    <div class="row">
+      <!-- Images -->
+      <div class="col-md-6">
+        <img id="product-main-image" src="https://placehold.co/600x400?text=No+Image" 
+             class="img-fluid rounded mb-3" alt="Product Image">
+        <div class="row g-2" id="product-thumbs">
+          <!-- Thumbnails will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="col-md-6">
+        <h1 id="product-title" class="mb-2">Tên sản phẩm</h1>
+        <p class="text-muted mb-3" id="product-subtitle">Danh mục</p>
+        <div id="product-status" class="mb-3">
+          <!-- Status badges -->
+        </div>
+        
+        <div class="mb-3">
+          <h3 class="text-primary mb-1" id="product-price">0 đ</h3>
+          <p class="text-decoration-line-through text-muted mb-0" id="product-old-price"></p>
+          <p class="text-success fw-semibold mb-0" id="product-saving"></p>
+        </div>
+
+        <div class="mb-4">
+          <p class="mb-2"><strong>Mã sản phẩm:</strong> <span id="product-sku">-</span></p>
+          <p class="mb-2"><strong>Trọng lượng:</strong> <span id="product-weight">-</span></p>
+          <p class="mb-2"><strong>Kích thước:</strong> <span id="product-size">-</span></p>
+          <p class="mb-0"><strong>Màu sắc:</strong> <span id="product-color">-</span></p>
+        </div>
+
+        <button class="btn btn-primary btn-lg w-100 mb-3" id="product-add-cart">
+          <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ hàng
+        </button>
+
+        <!-- Promotions -->
+        <div class="card">
+          <div class="card-header bg-warning text-dark">
+            <strong><i class="bi bi-gift me-2"></i>Ưu đãi đặc biệt</strong>
+          </div>
+          <div class="card-body">
+            <ul id="product-promos" class="mb-0">
+              <!-- Promos will be loaded here -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Description & Specs -->
+    <div class="row mt-5">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">Mô tả sản phẩm</h5>
+          </div>
+          <div class="card-body">
+            <p id="product-description">Đang tải mô tả...</p>
+          </div>
+        </div>
+
+        <div class="card mt-4">
+          <div class="card-header">
+            <h5 class="mb-0">Thông số kỹ thuật</h5>
+          </div>
+          <div class="card-body" id="product-specs">
+            <!-- Specs will be loaded here -->
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">
+              <i class="bi bi-star-fill text-warning me-2"></i>
+              Đánh giá (<span id="product-review-count">0</span>)
+            </h5>
+          </div>
+          <div class="card-body" id="product-reviews">
+            <!-- Reviews will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0">&copy; 2024 Shop Bán Hàng. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/userState.js"></script>
+  <script type="module" src="js/navSearch.js"></script>
+  <script type="module" src="js/chitietsanpham.js"></script>
+  <script type="module" src="js/pageTransition.js"></script>
+  <script type="module" src="js/chatbot.js"></script>
+</body>
+</html>
+

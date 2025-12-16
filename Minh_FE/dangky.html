@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng ký - Shop Bán Hàng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-light">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100 py-5">
+      <div class="col-md-8 col-lg-6">
+        <div class="card shadow">
+          <div class="card-body p-5">
+            <div class="text-center mb-4">
+              <h2 class="fw-bold">Đăng ký tài khoản</h2>
+              <p class="text-muted">Tạo tài khoản mới để bắt đầu mua sắm</p>
+            </div>
+
+            <div id="dangky-message"></div>
+
+            <form id="dangky-form">
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label for="registerHoTen" class="form-label">Họ và tên</label>
+                  <input type="text" class="form-control" id="registerHoTen" required 
+                         placeholder="Nhập họ tên">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label for="registerEmail" class="form-label">Email</label>
+                  <input type="email" class="form-control" id="registerEmail" required 
+                         placeholder="Nhập email">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="registerMatKhau" class="form-label">Mật khẩu</label>
+                <input type="password" class="form-control" id="registerMatKhau" required 
+                       placeholder="Tối thiểu 6 ký tự" minlength="6">
+                <small class="text-muted">Mật khẩu phải có ít nhất 6 ký tự</small>
+              </div>
+              <div class="mb-3">
+                <label for="registerSoDienThoai" class="form-label">Số điện thoại</label>
+                <input type="tel" class="form-control" id="registerSoDienThoai" 
+                       placeholder="Nhập số điện thoại (tùy chọn)">
+              </div>
+              <div class="mb-3">
+                <label for="registerDiaChi" class="form-label">Địa chỉ</label>
+                <textarea class="form-control" id="registerDiaChi" rows="2" 
+                          placeholder="Nhập địa chỉ (tùy chọn)"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-100 mb-3">
+                <i class="bi bi-person-plus me-2"></i>Đăng ký
+              </button>
+            </form>
+
+            <hr class="my-4">
+            <div class="text-center">
+              <p class="mb-0 text-muted">Đã có tài khoản?</p>
+              <a href="dangnhap.html" class="btn btn-outline-primary mt-2">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+              </a>
+            </div>
+            <div class="text-center mt-3">
+              <a href="index.html" class="text-decoration-none">
+                <i class="bi bi-arrow-left me-2"></i>Về trang chủ
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/dangky.js"></script>
+  <script type="module" src="js/pageTransition.js"></script>
+  <script type="module" src="js/chatbot.js"></script>
+</body>
+</html>
+

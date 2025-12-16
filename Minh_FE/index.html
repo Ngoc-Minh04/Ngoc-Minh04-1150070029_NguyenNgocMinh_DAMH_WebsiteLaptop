@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ - Shop Bán Hàng</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-shop me-2"></i>Shop Bán Hàng
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Trang chủ</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="sanpham.html">Sản phẩm</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="giohang.html">Giỏ hàng</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="donhang.html">Đơn hàng</a>
+          </li>
+        </ul>
+        <form class="d-flex me-3" id="nav-search-form">
+          <input class="form-control me-2" type="search" id="navSearchInput" placeholder="Tìm kiếm sản phẩm...">
+          <button class="btn btn-outline-primary" type="submit">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link" href="dangnhap.html" id="userStatusLink">Đăng nhập</a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-primary btn-sm d-none" id="logoutBtn">Đăng xuất</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section with Liquid Glass -->
+  <section class="luxury-hero">
+    <div class="luxury-hero-background"></div>
+    <div class="container position-relative">
+      <div class="row align-items-center min-vh-80">
+        <div class="col-lg-6">
+          <div class="hero-content luxury-fade-in">
+            <div class="luxury-badge liquid-glass mb-4">
+              <span class="luxury-badge-text">EXCLUSIVE COLLECTION</span>
+            </div>
+            <h1 class="luxury-hero-title mb-4">Nơi Tinh Tế Gặp Gỡ Độc Quyền</h1>
+            <p class="luxury-hero-subtitle mb-5">Khám phá bộ sưu tập cao cấp được chọn lọc kỹ lưỡng, nơi mỗi sản phẩm đều kể một câu chuyện về sự hoàn hảo và đẳng cấp.</p>
+            <div class="hero-cta d-flex gap-3 flex-wrap">
+              <a href="sanpham.html" class="btn btn-luxury-primary btn-lg">
+                <i class="bi bi-gem me-2"></i>Khám Phá Bộ Sưu Tập
+              </a>
+              <a href="#story" class="btn btn-luxury-outline btn-lg">
+                <i class="bi bi-book me-2"></i>Câu Chuyện Của Chúng Tôi
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center">
+          <div class="hero-visual luxury-fade-in-delay">
+            <div class="luxury-hero-card liquid-glass">
+              <div class="luxury-icon-wrapper mb-4">
+                <i class="bi bi-stars luxury-icon"></i>
+              </div>
+              <h4 class="luxury-card-title mb-3">Chào Mừng Đến Với Thế Giới Cao Cấp</h4>
+              <p class="luxury-card-text mb-0" id="heroUserId">Trải nghiệm độc quyền dành riêng cho bạn</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="luxury-scroll-indicator">
+      <div class="luxury-scroll-line"></div>
+      <span class="luxury-scroll-text">Cuộn xuống</span>
+    </div>
+  </section>
+
+  <!-- Storytelling Section -->
+  <section id="story" class="luxury-storytelling">
+    <div class="container py-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="story-content luxury-fade-in">
+            <div class="story-label liquid-glass mb-3">OUR STORY</div>
+            <h2 class="luxury-section-title mb-4">Hành Trình Tạo Nên Sự Khác Biệt</h2>
+            <p class="story-text mb-4">Từ những ngày đầu tiên, chúng tôi đã đặt mục tiêu không chỉ là bán sản phẩm, mà là tạo ra những trải nghiệm đáng nhớ. Mỗi sản phẩm được chọn lọc kỹ lưỡng từ những nhà cung cấp uy tín nhất, đảm bảo chất lượng vượt trội và giá trị bền vững.</p>
+            <p class="story-text mb-4">Chúng tôi tin rằng mua sắm không chỉ là giao dịch, mà là một hành trình khám phá. Mỗi sản phẩm trong bộ sưu tập của chúng tôi đều mang trong mình một câu chuyện về sự tinh tế, đẳng cấp và niềm đam mê.</p>
+            <div class="story-values d-flex gap-4 flex-wrap">
+              <div class="story-value-item">
+                <div class="value-number">15+</div>
+                <div class="value-label">Năm Kinh Nghiệm</div>
+              </div>
+              <div class="story-value-item">
+                <div class="value-number">50K+</div>
+                <div class="value-label">Khách Hàng Hài Lòng</div>
+              </div>
+              <div class="story-value-item">
+                <div class="value-number">100%</div>
+                <div class="value-label">Cam Kết Chất Lượng</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="story-visual luxury-fade-in-delay">
+            <div class="story-image-wrapper liquid-glass">
+              <div class="story-image-placeholder">
+                <i class="bi bi-image luxury-icon-large"></i>
+                <p class="mt-3 text-premium-muted">Hình ảnh câu chuyện thương hiệu</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Brand Values Section -->
+  <section class="luxury-values">
+    <div class="luxury-values-background"></div>
+    <div class="container py-5 position-relative">
+      <div class="text-center mb-5 luxury-fade-in">
+        <div class="section-label liquid-glass mb-3">OUR VALUES</div>
+        <h2 class="luxury-section-title mb-3">Giá Trị Cốt Lõi Của Chúng Tôi</h2>
+        <p class="luxury-section-subtitle">Những nguyên tắc định hướng mọi quyết định và hành động của chúng tôi</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="luxury-value-card liquid-glass luxury-fade-in">
+            <div class="value-icon-wrapper mb-4">
+              <i class="bi bi-award-fill luxury-value-icon"></i>
+            </div>
+            <h4 class="value-card-title mb-3">Xuất Sắc</h4>
+            <p class="value-card-text">Chúng tôi không chấp nhận điều gì ngoài sự hoàn hảo. Mỗi sản phẩm đều được kiểm tra kỹ lưỡng để đảm bảo chất lượng tối đa.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="luxury-value-card liquid-glass luxury-fade-in-delay">
+            <div class="value-icon-wrapper mb-4">
+              <i class="bi bi-heart-fill luxury-value-icon"></i>
+            </div>
+            <h4 class="value-card-title mb-3">Đam Mê</h4>
+            <p class="value-card-text">Niềm đam mê với sự tinh tế và đẳng cấp thúc đẩy chúng tôi không ngừng tìm kiếm những sản phẩm tốt nhất cho bạn.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="luxury-value-card liquid-glass luxury-fade-in-delay-2">
+            <div class="value-icon-wrapper mb-4">
+              <i class="bi bi-shield-check luxury-value-icon"></i>
+            </div>
+            <h4 class="value-card-title mb-3">Tin Cậy</h4>
+            <p class="value-card-text">Sự tin cậy là nền tảng của mọi mối quan hệ. Chúng tôi cam kết minh bạch và trung thực trong mọi giao dịch.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="luxury-value-card liquid-glass luxury-fade-in">
+            <div class="value-icon-wrapper mb-4">
+              <i class="bi bi-lightning-charge-fill luxury-value-icon"></i>
+            </div>
+            <h4 class="value-card-title mb-3">Đổi Mới</h4>
+            <p class="value-card-text">Chúng tôi luôn tìm kiếm những cách thức mới để nâng cao trải nghiệm mua sắm và mang đến giá trị tốt nhất cho khách hàng.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="luxury-value-card liquid-glass luxury-fade-in-delay">
+            <div class="value-icon-wrapper mb-4">
+              <i class="bi bi-people-fill luxury-value-icon"></i>
+            </div>
+            <h4 class="value-card-title mb-3">Dịch Vụ</h4>
+            <p class="value-card-text">Khách hàng là trung tâm của mọi thứ chúng tôi làm. Dịch vụ khách hàng xuất sắc là ưu tiên hàng đầu của chúng tôi.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="luxury-value-card liquid-glass luxury-fade-in-delay-2">
+            <div class="value-icon-wrapper mb-4">
+              <i class="bi bi-globe luxury-value-icon"></i>
+            </div>
+            <h4 class="value-card-title mb-3">Bền Vững</h4>
+            <p class="value-card-text">Chúng tôi cam kết với trách nhiệm xã hội và môi trường, lựa chọn những sản phẩm và phương thức hoạt động bền vững.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="landing-features premium-bg py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-title mb-3">Tại sao chọn chúng tôi?</h2>
+        <p class="text-premium-muted">Những ưu điểm nổi bật mang đến trải nghiệm mua sắm tốt nhất</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card premium-card text-center h-100">
+            <div class="feature-icon mb-3">
+              <i class="bi bi-truck display-4 text-primary"></i>
+            </div>
+            <h5 class="mb-3">Giao hàng nhanh</h5>
+            <p class="text-premium-muted mb-0">Vận chuyển toàn quốc, giao hàng trong 24-48h</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card premium-card text-center h-100">
+            <div class="feature-icon mb-3">
+              <i class="bi bi-shield-check display-4 text-success"></i>
+            </div>
+            <h5 class="mb-3">Chất lượng đảm bảo</h5>
+            <p class="text-premium-muted mb-0">Sản phẩm chính hãng, đảm bảo chất lượng 100%</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card premium-card text-center h-100">
+            <div class="feature-icon mb-3">
+              <i class="bi bi-currency-exchange display-4 text-warning"></i>
+            </div>
+            <h5 class="mb-3">Giá cả hợp lý</h5>
+            <p class="text-premium-muted mb-0">Nhiều chương trình khuyến mãi hấp dẫn mỗi ngày</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feature-card premium-card text-center h-100">
+            <div class="feature-icon mb-3">
+              <i class="bi bi-headset display-4 text-info"></i>
+            </div>
+            <h5 class="mb-3">Hỗ trợ 24/7</h5>
+            <p class="text-premium-muted mb-0">Đội ngũ CSKH luôn sẵn sàng hỗ trợ bạn</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="landing-stats premium-bg py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+      <div class="row g-4 text-center text-white">
+        <div class="col-md-3">
+          <div class="stat-item">
+            <h2 class="display-4 fw-bold mb-2" id="stat-products">1000+</h2>
+            <p class="mb-0 opacity-90">Sản phẩm đa dạng</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-item">
+            <h2 class="display-4 fw-bold mb-2" id="stat-customers">5000+</h2>
+            <p class="mb-0 opacity-90">Khách hàng tin tưởng</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-item">
+            <h2 class="display-4 fw-bold mb-2" id="stat-orders">10000+</h2>
+            <p class="mb-0 opacity-90">Đơn hàng thành công</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="stat-item">
+            <h2 class="display-4 fw-bold mb-2">4.8★</h2>
+            <p class="mb-0 opacity-90">Đánh giá trung bình</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- High-End Product Showcase -->
+  <section id="featured-products" class="luxury-products">
+    <div class="luxury-products-background"></div>
+    <div class="container py-5 position-relative">
+      <div class="text-center mb-5 luxury-fade-in">
+        <div class="section-label liquid-glass mb-3">CURATED COLLECTION</div>
+        <h2 class="luxury-section-title mb-3">Bộ Sưu Tập Được Chọn Lọc</h2>
+        <p class="luxury-section-subtitle">Những sản phẩm cao cấp được tuyển chọn kỹ lưỡng, mang đến trải nghiệm mua sắm đẳng cấp</p>
+      </div>
+      <div id="home-products-message" class="mb-4"></div>
+      <div class="row g-4" id="home-products">
+        <!-- Products will be loaded here -->
+      </div>
+      <div class="text-center mt-5">
+        <a href="sanpham.html" class="btn btn-luxury-primary btn-lg">
+          <i class="bi bi-gem me-2"></i>Khám Phá Toàn Bộ Bộ Sưu Tập
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exclusive Membership CTA -->
+  <section class="luxury-membership">
+    <div class="luxury-membership-background"></div>
+    <div class="container py-5 position-relative">
+      <div class="luxury-membership-card liquid-glass luxury-fade-in">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="membership-content">
+              <div class="membership-badge liquid-glass mb-4">
+                <i class="bi bi-star-fill me-2"></i>
+                <span>EXCLUSIVE MEMBERSHIP</span>
+              </div>
+              <h2 class="membership-title mb-4">Trở Thành Thành Viên Độc Quyền</h2>
+              <p class="membership-description mb-4">Tham gia cộng đồng độc quyền và tận hưởng những đặc quyền đặc biệt chỉ dành riêng cho thành viên VIP của chúng tôi.</p>
+              <div class="membership-benefits mb-4">
+                <div class="benefit-item">
+                  <i class="bi bi-check-circle-fill benefit-icon"></i>
+                  <span>Giảm giá độc quyền lên đến 20% cho mọi đơn hàng</span>
+                </div>
+                <div class="benefit-item">
+                  <i class="bi bi-check-circle-fill benefit-icon"></i>
+                  <span>Ưu tiên tiếp cận các bộ sưu tập mới và giới hạn</span>
+                </div>
+                <div class="benefit-item">
+                  <i class="bi bi-check-circle-fill benefit-icon"></i>
+                  <span>Miễn phí vận chuyển cho mọi đơn hàng</span>
+                </div>
+                <div class="benefit-item">
+                  <i class="bi bi-check-circle-fill benefit-icon"></i>
+                  <span>Dịch vụ chăm sóc khách hàng ưu tiên 24/7</span>
+                </div>
+                <div class="benefit-item">
+                  <i class="bi bi-check-circle-fill benefit-icon"></i>
+                  <span>Quà tặng sinh nhật và các sự kiện đặc biệt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="membership-cta text-center">
+              <div class="membership-visual mb-4">
+                <div class="membership-icon-wrapper">
+                  <i class="bi bi-gem-fill membership-main-icon"></i>
+                </div>
+              </div>
+              <h3 class="membership-cta-title mb-3">Bắt Đầu Hành Trình Độc Quyền</h3>
+              <p class="membership-cta-text mb-4">Đăng ký ngay để nhận ngay ưu đãi đặc biệt cho thành viên mới</p>
+              <div class="d-flex flex-column gap-3">
+                <a href="dangky.html" class="btn btn-luxury-primary btn-lg w-100">
+                  <i class="bi bi-person-plus me-2"></i>Đăng Ký Thành Viên VIP
+                </a>
+                <a href="dangnhap.html" class="btn btn-luxury-outline btn-lg w-100">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>Đã Có Tài Khoản? Đăng Nhập
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="landing-footer premium-bg py-5" style="border-top: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="row g-4 mb-4">
+        <div class="col-md-4">
+          <h5 class="mb-3 fw-bold">
+            <i class="bi bi-shop me-2"></i>Shop Bán Hàng
+          </h5>
+          <p class="text-premium-muted mb-2">Địa chỉ: 123 Đường ABC, Quận XYZ, TP.HCM</p>
+          <p class="text-premium-muted mb-2">Điện thoại: 0123 456 789</p>
+          <p class="text-premium-muted mb-0">Email: support@shopbanhang.com</p>
+        </div>
+        <div class="col-md-4">
+          <h5 class="mb-3 fw-bold">Liên kết nhanh</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2">
+              <a href="sanpham.html" class="text-premium-muted text-decoration-none">
+                <i class="bi bi-arrow-right me-2"></i>Sản phẩm
+              </a>
+            </li>
+            <li class="mb-2">
+              <a href="giohang.html" class="text-premium-muted text-decoration-none">
+                <i class="bi bi-arrow-right me-2"></i>Giỏ hàng
+              </a>
+            </li>
+            <li class="mb-2">
+              <a href="donhang.html" class="text-premium-muted text-decoration-none">
+                <i class="bi bi-arrow-right me-2"></i>Đơn hàng
+              </a>
+            </li>
+            <li class="mb-0">
+              <a href="adminDashboard.html" class="text-premium-muted text-decoration-none">
+                <i class="bi bi-arrow-right me-2"></i>Quản trị
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h5 class="mb-3 fw-bold">Theo dõi chúng tôi</h5>
+          <div class="d-flex gap-3">
+            <a href="#" class="text-premium-muted text-decoration-none">
+              <i class="bi bi-facebook fs-4"></i>
+            </a>
+            <a href="#" class="text-premium-muted text-decoration-none">
+              <i class="bi bi-instagram fs-4"></i>
+            </a>
+            <a href="#" class="text-premium-muted text-decoration-none">
+              <i class="bi bi-twitter fs-4"></i>
+            </a>
+            <a href="#" class="text-premium-muted text-decoration-none">
+              <i class="bi bi-youtube fs-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: var(--border-color);">
+      <p class="text-center text-premium-muted mb-0">&copy; 2024 Shop Bán Hàng. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/userState.js"></script>
+  <script type="module" src="js/navSearch.js"></script>
+  <script type="module" src="js/home.js"></script>
+  <script type="module" src="js/pageTransition.js"></script>
+  <script type="module" src="js/chatbot.js"></script>
+</body>
+</html>
+
